@@ -8,7 +8,7 @@ from fastapi import (
     HTTPException,
     UploadFile
 )
-
+from fastapi.middleware.cors import CORSMiddleware
 from deployment.inference import predict
 from deployment.model_registry import registry
 
@@ -17,6 +17,14 @@ app = FastAPI(
     title="Inspectra API",
     version="1.0.0",
     description="Industrial visual inspection inference API"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins (for local development)
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods (GET, POST, OPTIONS, etc.)
+    allow_headers=["*"],  # Allows all headers
 )
 
 
